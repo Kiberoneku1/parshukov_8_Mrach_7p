@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, мама Алёна!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #ffd9e6 0%, #ffb6c1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер для падающих лепестков */
+        #petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff4d6d" opacity="0.7"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Основной контент */
+        .card {
+            background: rgba(255, 250, 250, 0.9);
+            backdrop-filter: blur(5px);
+            border-radius: 50px 50px 30px 30px;
+            box-shadow: 0 20px 40px rgba(181, 58, 98, 0.3), 0 0 0 2px #fff5f5 inset, 0 0 0 4px #ffb3c6 inset;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px 30px;
+            text-align: center;
+            border: 3px solid #ff8aa1;
+            position: relative;
+            z-index: 20;
+            margin: 20px 0;
+        }
+
+        /* Декоративные сердечки */
+        .heart-deco {
+            position: absolute;
+            font-size: 24px;
+            user-select: none;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .heart-deco-1 { top: 10px; left: 10px; transform: rotate(-15deg); }
+        .heart-deco-2 { top: 10px; right: 10px; transform: rotate(15deg); }
+        .heart-deco-3 { bottom: 10px; left: 10px; transform: rotate(15deg); }
+        .heart-deco-4 { bottom: 10px; right: 10px; transform: rotate(-15deg); }
+
+        /* Шапка с фото */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-frame {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid #ff4d6d;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(201, 76, 106, 0.4);
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #ffe3ec; /* фон, если фото нет */
+        }
+
+        /* Заголовок */
+        h1 {
+            font-size: 2.2rem;
+            color: #a13d5f;
+            text-shadow: 3px 3px 0 #ffc2d1;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #b94e6d;
+            background: #ffe2ec;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 0 #ff8aa1;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Блок выбора */
+        .selector-block {
+            background: #fff0f5;
+            border-radius: 60px;
+            padding: 20px;
+            border: 2px dashed #ff6f91;
+            margin-bottom: 30px;
+        }
+
+        .selector-label {
+            font-size: 1.2rem;
+            color: #831d42;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .person-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .person-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b13e5e;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #ffa5b9, 0 8px 15px rgba(255, 80, 120, 0.3);
+            transition: 0.1s linear;
+            border: 2px solid #ffb0c3;
+            flex: 0 1 auto;
+        }
+
+        .person-btn:hover {
+            background: #ffe7ed;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #ff8aa1, 0 12px 20px rgba(255, 80, 120, 0.4);
+        }
+
+        .person-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #ff8aa1;
+        }
+
+        /* Главная кнопка */
+        .action-btn {
+            background: #ff4d6d;
+            border: none;
+            font-size: 1.8rem;
+            padding: 20px 40px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #a1304a, 0 15px 30px #ff99aa;
+            transition: 0.1s ease;
+            margin: 30px 0 20px;
+            border: 3px solid #ffeef2;
+            width: 100%;
+            max-width: 400px;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .action-btn:hover {
+            background: #ff3355;
+            transform: translateY(-3px);
+            box-shadow: 0 13px 0 #a1304a, 0 20px 35px #ff99aa;
+        }
+
+        .action-btn:active {
+            transform: translateY(10px);
+            box-shadow: 0 5px 0 #a1304a;
+        }
+
+        /* Поздравление */
+        .greeting-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            padding: 25px;
+            border: 3px solid #ffb6c1;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #721c3a;
+            font-weight: 500;
+            box-shadow: inset 0 0 20px #ffe3ec;
+            margin-top: 20px;
+            position: relative;
+            backdrop-filter: blur(4px);
+        }
+
+        .greeting-text {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-size: 1.8rem;
+            color: #b34163;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-style: italic;
+        }
+
+        .signature span {
+            font-size: 2.5rem;
+        }
+
+        footer {
+            margin-top: 10px;
+            color: #b1627a;
+        }
+
+        /* Адаптация */
+        @media (max-width: 500px) {
+            .card { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            .action-btn { font-size: 1.4rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фиксированный контейнер для лепестков (роз) -->
+    <div id="petal-container"></div>
+
+    <!-- Декоративные плавающие сердечки (фон) -->
+    <div class="heart-deco heart-deco-1">❤️❤️❤️</div>
+    <div class="heart-deco heart-deco-2">🌸🌸🌸</div>
+    <div class="heart-deco heart-deco-3">❤️❤️❤️</div>
+    <div class="heart-deco heart-deco-4">🌸🌸🌸</div>
+
+    <main class="card">
+        <div class="header">
+            <div class="photo-frame">
+                <!-- ⚠️ ЗДЕСЬ НУЖНО ЗАМЕНИТЬ ССЫЛКУ НА ФОТО ДАНИЛА -->
+                <!-- Если фото нет, можно поставить ссылку на картинку или загрузить в папку и указать имя файла, например: src="daniil.jpg" -->
+                <img src="nady.jpg" alt="Фото Данила">
+                <!-- ⚠️ Инструкция: замените адрес выше (https://via.placeholder.com...) на путь к вашему реальному фото. -->
+            </div>
+            <h1>С 8 Марта, мама Алёна!</h1>
+            <div class="subtitle">🌸 Международный женский день 🌸</div>
+        </div>
+
+        <!-- Блок выбора человека -->
+        <div class="selector-block">
+            <span class="selector-label">💝 Выберите, кого поздравить:</span>
+            <div class="person-buttons">
+                <button class="person-btn" data-person="Алёна">🌹 Мама Алёна</button>
+                <button class="person-btn" data-person="Марина">🌷 Бабушка Марина</button>
+                <button class="person-btn" data-person="Лера">🌸 Сестра Лера</button>
+            </div>
+        </div>
+
+        <!-- Кнопка "получить поздравление + конфетти-лепестки" -->
+        <button class="action-btn" id="greetBtn">
+            <span>🎁</span> Получить поздравление <span>🍬</span>
+        </button>
+
+        <!-- Блок для показа поздравления -->
+        <div class="greeting-box" id="greetingDisplay">
+            <p class="greeting-text" id="greetingText">👆 Нажми на кнопку!</p>
+        </div>
+
+        <!-- Подпись от Данила -->
+        <div class="signature">
+            <span>🥰</span> С любовью, твой Данил <span>🥰</span>
+        </div>
+        <footer>❤️ 8 марта 2025 ❤️</footer>
+    </main>
+
+    <script>
+        (function() {
+            // ======================== ПОЗДРАВЛЕНИЯ ========================
+            // Массив с поздравлениями. Здесь основное для мамы Алёны (от Данила) и другие
+            const greetings = [
+                // Для мамы Алёны (основное, повторяется несколько раз, чтоб чаще выпадало)
+                "🌹 Мама Алёна! Я тебя очень сильно люблю, желаю тебе здоровья, сил и чтобы дети тебя не расстраивали. С 8 Марта!",
+                "🌹 Мама Алёна! Ты самая лучшая. Крепкого здоровья, улыбок и весеннего настроения. Люблю!",
+                "🌹 Для мамы Алёны: спасибо за заботу и тепло. Оставайся такой же красивой и счастливой!",
+                // Бабушка Марина
+                "🌷 Бабушка Марина! С праздником! Желаю бодрости духа, крепкого здоровья и чтобы каждый день радовал цветами и улыбками внуков!",
+                "🌷 Бабушке Марине: спасибо за мудрость и доброту. Пусть весна подарит много тепла и приятных сюрпризов!",
+                // Сестра Лера
+                "🌸 Сестрёнка Лера! С 8 Марта! Оставайся всегда такой же яркой, веселой и красивой. Пусть сбудутся мечты!",
+                "🌸 Лера, с праздником! Желаю тебе лёгкости, вдохновения и море поводов для радости. Ты супер!",
+                // Нейтральные красивые, но с привязкой
+                "🌺 Пусть этот день подарит море цветов, комплиментов и счастья! С 8 Марта!",
+                "🌺 С международным женским днём! Будьте любимы и неповторимы!"
+            ];
+
+            // ======================== ПАДАЮЩИЕ ЛЕПЕСТКИ (РОЗЫ) ========================
+            const container = document.getElementById('petal-container');
+            const PETAL_COUNT = 40; // количество лепестков
+
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                // случайный размер
+                const size = Math.floor(Math.random() * 25 + 20); // 20-45px
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                // случайное положение слева
+                petal.style.left = Math.random() * 100 + '%';
+                // случайная длительность анимации (чтобы падали с разной скоростью)
+                petal.style.animationDuration = Math.random() * 4 + 4 + 's'; // 4-8 сек
+                // случайная задержка
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                // небольшой поворот
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                // вариации цвета (оттенки красного/розового)
+                const hue = Math.floor(Math.random() * 20 + 340); // красновато-розовый диапазон
+                petal.style.filter = `hue-rotate(${hue}deg)`;
+                container.appendChild(petal);
+
+                // удалить после окончания анимации, чтобы не копить миллионы элементов (но можно и оставить, но для чистоты)
+                petal.addEventListener('animationend', () => {
+                    petal.remove();
+                });
+            }
+
+            // Создаем лепестки с интервалом (чтобы сразу не все, а постепенно)
+            for (let i = 0; i < PETAL_COUNT; i++) {
+                setTimeout(() => {
+                    createPetal();
+                }, i * 150); // каждые 150 мс новый лепесток
+            }
+
+            // дополнительно запускаем бесконечное добавление новых лепестков (чтоб всегда падали)
+            setInterval(() => {
+                createPetal();
+            }, 2000); // новый лепесток каждые 2 секунды
+
+            // ======================== ВЫБОР ЧЕЛОВЕКА ========================
+            let currentPerson = 'Алёна'; // по умолчанию мама
+
+            const personBtns = document.querySelectorAll('.person-btn');
+            personBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentPerson = this.getAttribute('data-person');
+                    // визуально подсветим выбранную кнопку (можно сделать активный класс)
+                    personBtns.forEach(b => b.style.background = 'white');
+                    this.style.background = '#ffccd9';
+                });
+            });
+
+            // кнопка для поздравления
+            const greetBtn = document.getElementById('greetBtn');
+            const greetingText = document.getElementById('greetingText');
+
+            // функция получения случайного поздравления
+            function getRandomGreeting(person) {
+                // Сначала отфильтруем поздравления, где упоминается нужное имя или общие
+                const lowerPerson = person.toLowerCase();
+                const relevant = greetings.filter(g => g.toLowerCase().includes(lowerPerson));
+                
+                // Если есть персональные - выбираем из них, иначе из всех
+                let pool;
+                if (relevant.length > 0) {
+                    pool = relevant;
+                } else {
+                    pool = greetings; // общий пул
+                }
+                
+                const randomIndex = Math.floor(Math.random() * pool.length);
+                return pool[randomIndex];
+            }
+
+            greetBtn.addEventListener('click', function() {
+                // 1. Получаем поздравление в зависимости от выбранного человека
+                let finalGreeting;
+                if (currentPerson === 'Алёна') {
+                    // Специально для мамы добавим с большей вероятностью её слова
+                    const momGreetings = greetings.filter(g => g.includes('Алёна') || g.includes('мама'));
+                    if (momGreetings.length > 0) {
+                        finalGreeting = momGreetings[Math.floor(Math.random() * momGreetings.length)];
+                    } else {
+                        finalGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+                    }
+                } else {
+                    finalGreeting = getRandomGreeting(currentPerson);
+                }
+
+                // Обновляем текст
+                greetingText.textContent = finalGreeting;
+
+                // 2. ВЫЗЫВАЕМ ЛИВЕНЬ ЛЕПЕСТКОВ (дополнительно к фоновым)
+                for (let i = 0; i < 15; i++) { // добавляем еще пачку лепестков при клике
+                    setTimeout(() => {
+                        createPetal();
+                    }, i * 50); // быстро один за другим
+                }
+
+                // 3. Маленькая анимация для кнопки конфетки (доп. эффект)
+                greetBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => greetBtn.style.transform = '', 150);
+            });
+
+            // ставим начальное состояние кнопок
+            personBtns.forEach(b => {
+                if (b.getAttribute('data-person') === 'Алёна') {
+                    b.style.background = '#ffccd9';
+                }
+            });
+
+            // начальное поздравление (опционально)
+            greetingText.textContent = '❤️ Мама Алёна! Я тебя очень сильно люблю, желаю тебе здоровья, сил и чтобы дети тебя не расстраивали. С 8 Марта! ❤️';
+        })();
+    </script>
+
+    <!-- Дополнительный скрипт для еще большей "конфетности" - сердечки курсора (но не обязательно) -->
+    <script>
+        (function addFloatingHearts() {
+            // Создаем эффект сердечек при движении мыши (просто для красоты)
+            document.body.addEventListener('mousemove', function(e) {
+                if (Math.random() > 0.9) { // иногда
+                    const heart = document.createElement('span');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.left = e.pageX + 'px';
+                    heart.style.top = e.pageY + 'px';
+                    heart.style.fontSize = '20px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.opacity = '0.7';
+                    heart.style.zIndex = '9999';
+                    heart.style.transition = 'all 1s ease';
+                    document.body.appendChild(heart);
+                    setTimeout(() => {
+                        heart.style.transform = 'translateY(-50px) scale(2)';
+                        heart.style.opacity = '0';
+                    }, 10);
+                    setTimeout(() => heart.remove(), 1000);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
